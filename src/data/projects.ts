@@ -109,7 +109,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'portfolio-professor-renato',
-    name: 'Portfólio do Professor Renato',
+    name: 'Portfólio Professor Dr. Renato Gonçalves Rocha',
     group: 'comerciais',
     category: 'Site de portfólio profissional',
     summary: 'Site que reúne a trajetória docente, a produção científica e os projetos do professor Renato Gonçalves Rocha.',
