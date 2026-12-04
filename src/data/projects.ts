@@ -1,11 +1,19 @@
+export const projectGroups = [
+  { id: 'academicos', title: 'Acadêmicos' },
+  { id: 'comerciais', title: 'Comerciais' },
+] as const
+
 export type CaseSection = { title: string; text?: string; items?: string[] }
 export type Project = {
   slug: string
   name: string
+  group: (typeof projectGroups)[number]['id']
   category: string
   summary: string
+  contribution?: string
   status: string
   technologies: string[]
+  cardTechnologies?: string[]
   image?: string
   imageAlt?: string
   imageSource?: string
@@ -15,10 +23,14 @@ export type Project = {
   sections: CaseSection[]
 }
 
+const duoRpSummary = 'Plataforma de gestão desenvolvida para uma agência de marketing, centralizando o gerenciamento de clientes, planejamento de publicações, aprovação de conteúdos e comunicação entre agência e clientes.'
+const duoRpContribution = 'Atuei como desenvolvedor backend, responsável pela arquitetura do servidor, autenticação, banco de dados, regras de negócio, segurança e controle de acesso.'
+
 export const projects: Project[] = [
   {
     slug: 'algorix',
     name: 'ALGORIX',
+    group: 'academicos',
     category: 'Plataforma educacional interativa',
     summary: 'Plataforma interativa para aprender algoritmos de ordenação, busca, árvores e grafos, passo a passo.',
     status: 'Aplicação publicada',
@@ -38,6 +50,7 @@ export const projects: Project[] = [
   {
     slug: 'barbearia-elite',
     name: 'Barbearia Elite',
+    group: 'comerciais',
     category: 'Site e sistema de agendamento',
     summary: 'Site de barbearia com agendamento por etapas e integração com WhatsApp.',
     status: 'Site publicado',
@@ -57,6 +70,7 @@ export const projects: Project[] = [
   {
     slug: 'neurolab-digital',
     name: 'NeuroLab Digital',
+    group: 'academicos',
     category: 'Laboratório virtual educativo',
     summary: 'Plataforma acadêmica para explorar hábitos digitais por meio de cenários, simulações educativas e referências científicas.',
     status: 'Projeto acadêmico publicado',
@@ -72,6 +86,25 @@ export const projects: Project[] = [
       { title: 'Funcionalidades', items: ['Escolha de até duas tecnologias e respostas sobre um cenário de sete dias.', 'Fluxo em três etapas: escolha, respostas e resultado educativo.', 'Exploração de hábitos digitais e consulta de referências científicas.'] },
       { title: 'Implementação', text: 'Interface em React e TypeScript, com Vite no desenvolvimento e build. O fluxo organiza a escolha de tecnologias, o preenchimento das respostas e a apresentação dos resultados educativos.' },
       { title: 'Escopo educativo', text: 'Projeto acadêmico publicado. As simulações não medem dopamina ou atividade cerebral e não produzem diagnósticos.' },
+    ],
+  },
+  {
+    slug: 'duo-rp',
+    name: 'Duo RP',
+    group: 'comerciais',
+    category: 'Projeto Comercial',
+    summary: duoRpSummary,
+    contribution: duoRpContribution,
+    status: 'Plataforma publicada',
+    technologies: ['Node.js', 'Express', 'TypeScript', 'tRPC', 'Drizzle ORM', 'MySQL'],
+    cardTechnologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'PHP', 'MySQL'],
+    image: '/images/duo-rp-home.webp',
+    imageAlt: 'Página inicial da Duo RP com o logotipo e a apresentação da agência.',
+    imageSource: 'https://duorp.com.br/',
+    live: 'https://duorp.com.br/',
+    introduction: duoRpSummary,
+    sections: [
+      { title: 'Minha atuação', text: duoRpContribution },
     ],
   },
 ]

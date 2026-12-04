@@ -28,7 +28,10 @@
   .projects-section { background: var(--onyx); color: var(--ivory); padding-block: 65px 85px; }
   .projects-section a:focus-visible { outline-color: var(--mineral); }
   .projects-heading { margin-bottom: 34px; }
-  .projects-heading h2 { font-size: clamp(30px, 3vw, 40px); font-weight: 500; letter-spacing: -.035em; }
+  .projects-heading h2, .project-group-title { font-weight: 500; line-height: 1.18; letter-spacing: -.035em; }
+  .projects-heading h2 { font-size: clamp(30px, 3vw, 40px); }
+  .project-group + .project-group { margin-top: clamp(32px, 4vw, 48px); }
+  .project-group-title { font-size: clamp(27px, 2.5vw, 34px); margin-bottom: 24px; }
   .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: stretch; }
   .project-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid #465044; border-radius: 6px; background: #242a25; transition: border-color .25s, transform .25s; }
   .project-card:hover, .project-card:focus-within { border-color: var(--sage); transform: translateY(-3px); }

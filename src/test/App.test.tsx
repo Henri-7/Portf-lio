@@ -56,11 +56,15 @@ describe('Navegação e conteúdo', () => {
     expect(document.querySelector('form')).toBeNull()
   })
 
-  it('apresenta os três projetos e oferece retorno à lista no estudo de caso', async () => {
+  it('agrupa os projetos por finalidade e oferece retorno à lista no estudo de caso', async () => {
     const user = userEvent.setup()
     open()
-    expect(screen.getAllByRole('article')).toHaveLength(3)
-    expect(screen.getByRole('heading', { name: 'NeuroLab Digital' })).toBeTruthy()
+    const section = within(screen.getByRole('region', { name: 'PROJETOS' }))
+    const academic = section.getByRole('region', { name: 'Acadêmicos' })
+    const commercial = section.getByRole('region', { name: 'Comerciais' })
+    expect(section.getAllByRole('region')).toEqual([academic, commercial])
+    expect(within(academic).getAllByRole('heading', { level: 4 }).map(heading => heading.textContent)).toEqual(['ALGORIX', 'NeuroLab Digital'])
+    expect(within(commercial).getAllByRole('heading', { level: 4 }).map(heading => heading.textContent)).toEqual(['Barbearia Elite', 'Duo RP'])
     await user.click(screen.getAllByRole('link', { name: /Conhecer o projeto/ })[0])
     expect(document.querySelector('.next-project a[href="/projetos/algorix"]')).toBeNull()
     expect(screen.getByRole('link', { name: 'Ver outros projetos' }).getAttribute('href')).toBe('/#projetos')
@@ -76,6 +80,18 @@ describe('Navegação e conteúdo', () => {
     expect(document.querySelector('a[href*="github.com"]')).toBeNull()
   })
 
+  it('apresenta a atuação em backend e os links do projeto Duo RP', async () => {
+    const user = userEvent.setup()
+    open()
+    const card = within(screen.getByRole('article', { name: 'Duo RP' }))
+    expect(card.getByText(/Atuei como desenvolvedor backend/)).toBeTruthy()
+    expect(card.getByRole('img').getAttribute('src')).toBe('/images/duo-rp-home.webp')
+    expect(card.getByRole('link', { name: /Acessar site/ }).getAttribute('href')).toBe('https://duorp.com.br/')
+    await user.click(card.getByRole('link', { name: 'Conhecer o projeto' }))
+    expect(screen.getByRole('heading', { level: 1, name: 'Duo RP' })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'Minha atuação' })).toBeTruthy()
+  })
+
   it('mantém o contexto do NeuroLab Digital no encerramento e retorna à lista', async () => {
     const user = userEvent.setup()
     open()
@@ -87,7 +103,7 @@ describe('Navegação e conteúdo', () => {
     expect(screen.queryByRole('link', { name: 'ALGORIX' })).toBeNull()
     await waitFor(() => expect(document.title).toContain('NeuroLab Digital'))
     await user.click(screen.getByRole('link', { name: 'Ver outros projetos' }))
-    expect(screen.getAllByRole('article')).toHaveLength(3)
+    expect(screen.getAllByRole('article')).toHaveLength(4)
     await waitFor(() => expect(document.activeElement?.id).toBe('projetos'))
   })
 

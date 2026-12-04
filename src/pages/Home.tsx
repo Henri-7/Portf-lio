@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Arrow } from '../components/Icons'
 import { ExternalLink, ProjectLinks, ProjectVisual } from '../components/UI'
-import { projects } from '../data/projects'
+import { projectGroups, projects } from '../data/projects'
 import { site } from '../data/site'
 
 const services = [
@@ -32,15 +32,21 @@ export default function Home() {
 
     <section id="projetos" className="projects-section section-space" aria-labelledby="projects-title"><div className="container">
       <div className="section-heading projects-heading" data-reveal><h2 id="projects-title">PROJETOS</h2></div>
-      <div className="project-grid">{projects.map((project) => <article key={project.slug} className={`project-card project-${project.slug}`} data-reveal aria-labelledby={`${project.slug}-title`}>
-        <Link to={`/projetos/${project.slug}`} className="project-image-link" aria-label={`Ver estudo de caso de ${project.name}`}><ProjectVisual project={project} /></Link>
-        <div className="project-card-body">
-          <h3 className="project-name" id={`${project.slug}-title`}><Link to={`/projetos/${project.slug}`}>{project.name}</Link></h3>
-          <p className="project-summary">{project.summary}</p>
-          <ul className="tags" aria-label="Tecnologias">{project.technologies.map(tech => <li key={tech}>{tech}</li>)}</ul>
-          <ProjectLinks project={project} includeCase />
+      {projectGroups.map(({ id, title }) => <section key={id} className="project-group" aria-labelledby={`projetos-${id}-title`}>
+        <h3 className="project-group-title" id={`projetos-${id}-title`} data-reveal>{title}</h3>
+        <div className="project-grid">
+          {projects.filter((project) => project.group === id).map((project) => <article key={project.slug} className={`project-card project-${project.slug}`} data-reveal aria-labelledby={`${project.slug}-title`}>
+            <Link to={`/projetos/${project.slug}`} className="project-image-link" aria-label={`Ver estudo de caso de ${project.name}`}><ProjectVisual project={project} /></Link>
+            <div className="project-card-body">
+              <h4 className="project-name" id={`${project.slug}-title`}><Link to={`/projetos/${project.slug}`}>{project.name}</Link></h4>
+              <p className="project-summary">{project.summary}</p>
+              {project.contribution && <p className="project-summary">{project.contribution}</p>}
+              <ul className="tags" aria-label="Tecnologias">{(project.cardTechnologies ?? project.technologies).map(tech => <li key={tech}>{tech}</li>)}</ul>
+              <ProjectLinks project={project} includeCase />
+            </div>
+          </article>)}
         </div>
-      </article>)}</div>
+      </section>)}
     </div></section>
 
     <section className="services section-space" aria-labelledby="services-title"><div className="container services-layout"><div className="services-intro" data-reveal><h2 id="services-title">Desenvolvimento web</h2></div><div className="service-list">{services.map(service => <div className="service-item" key={service.title} data-reveal><h3>{service.title}</h3><p>{service.text}</p></div>)}</div><Link className="button button-primary services-cta" to="/#contato">Conversar sobre um projeto<Arrow /></Link></div></section>
