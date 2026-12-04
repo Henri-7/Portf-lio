@@ -19,9 +19,18 @@ export default function Header() {
     function outside(event: PointerEvent) {
       if (!header.current?.contains(event.target as Node)) setOpen(false)
     }
+    const mobile = window.matchMedia('(max-width: 900px)')
+    function onViewportChange(event: MediaQueryListEvent) {
+      if (!event.matches) setOpen(false)
+    }
     document.addEventListener('keydown', onKey)
     document.addEventListener('pointerdown', outside)
-    return () => { document.removeEventListener('keydown', onKey); document.removeEventListener('pointerdown', outside) }
+    mobile.addEventListener('change', onViewportChange)
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.removeEventListener('pointerdown', outside)
+      mobile.removeEventListener('change', onViewportChange)
+    }
   }, [open])
 
   useEffect(() => {
@@ -36,7 +45,7 @@ export default function Header() {
   return <header className="site-header" ref={header}>
     <div className="container header-inner">
       <Link to="/#inicio" className="brand" aria-label="Henrique Rodrigues — início" onClick={() => setOpen(false)}>Henrique Rodrigues</Link>
-      <button className={`menu-toggle${open ? ' is-open' : ''}`} type="button" aria-expanded={open} aria-controls="main-navigation" aria-label={open ? 'Fechar menu' : 'Abrir menu'} ref={toggle} onClick={() => setOpen(!open)}><span /><span /></button>
+      <button className={`menu-toggle${open ? ' is-open' : ''}`} type="button" aria-expanded={open} aria-controls="main-navigation" aria-label={open ? 'Fechar menu' : 'Abrir menu'} ref={toggle} onClick={() => setOpen(value => !value)}><span /><span /></button>
       <nav id="main-navigation" className={`main-navigation${open ? ' is-open' : ''}`} aria-label="Navegação principal">
         {navigation.map(({ id, label }) => <Link key={id} to={`/#${id}`} className={id === 'contato' ? 'nav-contact' : ''} aria-current={(isHome && active === id) ? 'location' : undefined} onClick={() => { setActive(id); setOpen(false) }}>{label}{id === 'contato' && <Arrow />}</Link>)}
       </nav>

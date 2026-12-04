@@ -20,7 +20,7 @@ export default function Home() {
         <div className="hero-actions"><Link className="button button-primary" to="/#projetos">Ver projetos<Arrow direction="right" /></Link><Link className="button button-text" to="/#contato">Entrar em contato</Link></div>
       </div>
       <figure className="hero-portrait">
-        <div className="portrait-frame"><img src="/images/henrique-960.webp" srcSet="/images/henrique-480.webp 480w, /images/henrique-960.webp 960w" sizes="(max-width: 600px) 75vw, 34vw" alt="Henrique Rodrigues, de óculos e camiseta verde, em um ambiente de iluminação natural." width="1792" height="2400" fetchPriority="high" decoding="async" /></div>
+        <div className="portrait-frame"><img src="/images/henrique-960.webp" srcSet="/images/henrique-480.webp 480w, /images/henrique-960.webp 960w" sizes="(max-width: 700px) min(88vw, 400px), (max-width: 900px) 41vw, 34vw" alt="Henrique Rodrigues, de óculos e camiseta verde, em um ambiente de iluminação natural." width="1792" height="2400" fetchPriority="high" decoding="async" /></div>
       </figure>
     </section>
 
