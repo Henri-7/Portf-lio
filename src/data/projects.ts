@@ -107,4 +107,22 @@ export const projects: Project[] = [
       { title: 'Minha atuação', text: duoRpContribution },
     ],
   },
+  {
+    slug: 'portfolio-professor-renato',
+    name: 'Portfólio do Professor Renato',
+    group: 'comerciais',
+    category: 'Site de portfólio profissional',
+    summary: 'Site que reúne a trajetória docente, a produção científica e os projetos do professor Renato Gonçalves Rocha.',
+    status: 'Site publicado',
+    technologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS'],
+    image: '/images/renato-rocha-home.webp',
+    imageAlt: 'Página inicial do portfólio do professor Renato, com a capa científica e o início da síntese acadêmica.',
+    live: 'https://portfolio-professor-renato.vercel.app/',
+    introduction: 'Portfólio acadêmico e profissional do professor Renato Gonçalves Rocha, com espaço para apresentar sua atuação no ensino, na pesquisa e no desenvolvimento de projetos.',
+    sections: [
+      { title: 'Objetivo', text: 'Reunir a trajetória profissional e a produção acadêmica do professor em um site de consulta para estudantes, pesquisadores e demais interessados.' },
+      { title: 'Funcionalidades', items: ['Seções dedicadas à trajetória docente, à pesquisa e às premiações.', 'Registros de publicações, eventos acadêmicos e trabalhos orientados.', 'Galeria de atividades e acesso a perfis acadêmicos e canais de contato.'] },
+      { title: 'Implementação', text: 'O site foi desenvolvido em React e TypeScript, com Vite e Tailwind CSS. A navegação por seções se adapta ao tamanho da tela.' },
+    ],
+  },
 ]

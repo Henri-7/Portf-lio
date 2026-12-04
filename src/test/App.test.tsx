@@ -64,10 +64,18 @@ describe('Navegação e conteúdo', () => {
     const commercial = section.getByRole('region', { name: 'Comerciais' })
     expect(section.getAllByRole('region')).toEqual([academic, commercial])
     expect(within(academic).getAllByRole('heading', { level: 4 }).map(heading => heading.textContent)).toEqual(['ALGORIX', 'NeuroLab Digital'])
-    expect(within(commercial).getAllByRole('heading', { level: 4 }).map(heading => heading.textContent)).toEqual(['Barbearia Elite', 'Duo RP'])
+    expect(within(commercial).getAllByRole('heading', { level: 4 }).map(heading => heading.textContent)).toEqual(['Barbearia Elite', 'Duo RP', 'Portfólio do Professor Renato'])
+    const renato = within(commercial).getByRole('article', { name: 'Portfólio do Professor Renato' })
+    const renatoUrl = 'https://portfolio-professor-renato.vercel.app/'
+    expect(within(renato).getByRole('link', { name: /Acessar site/ }).getAttribute('href')).toBe(renatoUrl)
     await user.click(screen.getAllByRole('link', { name: /Conhecer o projeto/ })[0])
     expect(document.querySelector('.next-project a[href="/projetos/algorix"]')).toBeNull()
     expect(screen.getByRole('link', { name: 'Ver outros projetos' }).getAttribute('href')).toBe('/#projetos')
+    await user.click(screen.getByRole('link', { name: 'Ver outros projetos' }))
+    await user.click(screen.getByRole('link', { name: 'Ver estudo de caso de Portfólio do Professor Renato' }))
+    expect(screen.getByRole('heading', { level: 1, name: 'Portfólio do Professor Renato' })).toBeTruthy()
+    expect(screen.getByRole('img', { name: /portfólio do professor Renato/i }).getAttribute('src')).toBe('/images/renato-rocha-home.webp')
+    expect(screen.getByRole('link', { name: /Acessar site/ }).getAttribute('href')).toBe(renatoUrl)
   })
 
   it('abre a Barbearia Elite com o site correto e permite voltar à lista', async () => {
@@ -103,7 +111,7 @@ describe('Navegação e conteúdo', () => {
     expect(screen.queryByRole('link', { name: 'ALGORIX' })).toBeNull()
     await waitFor(() => expect(document.title).toContain('NeuroLab Digital'))
     await user.click(screen.getByRole('link', { name: 'Ver outros projetos' }))
-    expect(screen.getAllByRole('article')).toHaveLength(4)
+    expect(screen.getAllByRole('article')).toHaveLength(5)
     await waitFor(() => expect(document.activeElement?.id).toBe('projetos'))
   })
 
@@ -115,7 +123,7 @@ describe('Navegação e conteúdo', () => {
 })
 
 describe('Acessibilidade estrutural', () => {
-  for (const path of ['/', '/projetos/algorix', '/projetos/barbearia-elite', '/projetos/neurolab-digital', '/endereco-inexistente']) {
+  for (const path of ['/', '/projetos/algorix', '/projetos/barbearia-elite', '/projetos/neurolab-digital', '/projetos/portfolio-professor-renato', '/endereco-inexistente']) {
     it(`não apresenta violações detectáveis no DOM de ${path}`, async () => {
       const { container } = open(path)
       const result = await axe.run(container, { rules: { 'color-contrast': { enabled: false } } })
