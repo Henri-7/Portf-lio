@@ -1,16 +1,23 @@
 @font-face {
-  font-family: 'DM Sans Variable';
+  font-family: Sora;
   font-style: normal;
-  font-weight: 100 1000;
+  font-weight: 400;
   font-display: swap;
-  src: url('@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2') format('woff2');
+  src: url('/fonts/sora-regular.woff2') format('woff2');
 }
 
 @font-face {
-  font-family: 'Newsreader Variable';
+  font-family: Sora;
   font-style: normal;
-  font-weight: 200 800;
+  font-weight: 500;
   font-display: swap;
-  src: url('@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2') format('woff2');
+  src: url('/fonts/sora-medium.woff2') format('woff2');
 }
 
+@font-face {
+  font-family: Sora;
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/sora-semibold.woff2') format('woff2');
+}

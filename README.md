@@ -1,6 +1,6 @@
 # Henrique Rodrigues — Portfólio
 
-React, Vite, TypeScript e CSS. Identidade Graphite & Sage, com DM Sans para títulos, textos e interface e Newsreader no nome e na assinatura. Inclui Home, estudos de caso de ALGORIX, Barbearia Elite e NeuroLab Digital e página 404.
+React, Vite, TypeScript e CSS. A identidade HR usa Sora nos pesos 400, 500 e 600, azul-petróleo, cinza mineral e branco. Inclui a página inicial, cinco estudos de caso e a página 404.
 
 ## Executar
 
@@ -24,10 +24,12 @@ npm run preview
 ## Atualizar conteúdo
 
 - `src/data/site.ts`: e-mail, LinkedIn, currículo e domínio definitivo. Campos vazios ficam ocultos. A adição de e-mail habilita o link direto de contato.
-- `src/data/projects.ts`: catálogo público, conteúdo e links de ALGORIX, Barbearia Elite e NeuroLab Digital. Novos projetos podem ser adicionados à mesma estrutura.
+- `src/data/projects.ts`: catálogo, conteúdo, capturas e links dos estudos de caso. Novos projetos podem ser adicionados à mesma estrutura.
 - `src/styles.css`: identidade, componentes compartilhados e estudos de caso.
 - `src/home.css`: composição editorial da Home e adaptações para tablet e celular.
 - `src/pages/CaseStudy.tsx`: estrutura reutilizável dos estudos de caso.
+
+Os arquivos `hr-monograma*.png` em `public/images/` usam a camada «Monograma · Preto — original aprovado» do PSD fornecido, nas versões azul-petróleo e branca. Os três pesos da Sora são servidos em WOFF2 pelo próprio site, com a licença OFL em `public/fonts/`.
 
 A foto fornecida foi apenas redimensionada e comprimida em WebP. A captura real do ALGORIX veio do [repositório do projeto](https://github.com/Henri-7/ALGORIX/blob/main/docs/identidade-evidencias/home-desktop.jpg).
 

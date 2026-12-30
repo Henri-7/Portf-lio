@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { Route, Routes, useLocation } from 'react-router-dom'
+import { Route, Routes, useLocation, useNavigationType } from 'react-router-dom'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import Home from './pages/Home'
@@ -9,11 +9,11 @@ import { projects } from './data/projects'
 import { site } from './data/site'
 
 function PageEffects() {
-  const { pathname, hash, key } = useLocation()
+  const { pathname, hash, key, state } = useLocation()
+  const navigationType = useNavigationType()
   const previousPath = useRef<string | null>(null)
   useEffect(() => {
-    const samePage = previousPath.current === pathname
-    previousPath.current = pathname
+    const previous = previousPath.current
     const project = projects.find(item => pathname === `/projetos/${item.slug}`)
     const title = project ? `${project.name} — Projeto de Henrique Rodrigues` : pathname === '/' ? `${site.name} — ${site.role}` : `Página não encontrada — ${site.name}`
     const description = project?.introduction ?? 'Portfólio de Henrique Rodrigues, desenvolvedor de software e graduando em Ciência da Computação na UNIFRAN. Conheça seus projetos e possibilidades de colaboração.'
@@ -31,23 +31,23 @@ function PageEffects() {
       document.querySelector('meta[property="og:image"]')?.setAttribute('content', new URL('/images/henrique-960.webp', site.url).href)
     }
     const frame = requestAnimationFrame(() => {
+      previousPath.current = pathname
       const target = document.getElementById(hash.slice(1) || 'main')
-      if (hash) target?.scrollIntoView({ behavior: samePage && !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'instant', block: 'start' })
+      if (hash) target?.scrollIntoView({ behavior: previous === pathname && !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'instant', block: 'start' })
       else window.scrollTo({ top: 0, behavior: 'instant' })
-      if (target) { if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1'); target.focus({ preventScroll: true }) }
+      if (state?.returnFocusToMenu && navigationType !== 'POP') {
+        const toggle = document.getElementById('mobile-menu-toggle')
+        toggle?.focus({ preventScroll: true })
+        if (document.activeElement === toggle) return
+      }
+      if (target && (hash || previous !== null)) {
+        if (!target.hasAttribute('tabindex')) target.tabIndex = -1
+        target.focus({ preventScroll: true })
+      }
     })
     return () => cancelAnimationFrame(frame)
-  }, [pathname, hash, key])
+  }, [pathname, hash, key, state, navigationType])
 
-  useEffect(() => {
-    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target) } })
-    }, { threshold: 0.06 })
-    const elements = document.querySelectorAll<HTMLElement>('[data-reveal]')
-    elements.forEach(element => { element.classList.add('will-reveal'); observer.observe(element) })
-    return () => { observer.disconnect(); elements.forEach(element => element.classList.remove('will-reveal')) }
-  }, [pathname])
   return null
 }
 

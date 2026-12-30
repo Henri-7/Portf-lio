@@ -1,7 +1,7 @@
 // Preencha apenas com informações reais. Links ausentes não aparecem no site.
 export const site = {
   name: 'Henrique Rodrigues',
-  role: 'Desenvolvedor de Software',
+  role: 'Desenvolvimento de sites e sistemas',
   github: 'https://github.com/Henri-7',
   whatsapp: { url: 'https://wa.me/5535984752062', number: '(35) 98475-2062' },
   email: '',
@@ -12,7 +12,8 @@ export const site = {
 
 export const navigation = [
   { id: 'inicio', label: 'Início' },
-  { id: 'sobre', label: 'Sobre' },
+  { id: 'sobre', label: 'Sobre mim' },
   { id: 'projetos', label: 'Projetos' },
+  { id: 'atuacao', label: 'Atuação' },
   { id: 'contato', label: 'Contato' },
 ]
